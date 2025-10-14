@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>{{ form_title }}</h1>
+    <form action="{{ form_action }}" method="post">
+        {% if 'nova_maquina' in request.endpoint or 'editar_maquina' in request.endpoint %}
+            <div class="form-group">
+                <label for="nome">Nome da Máquina</label>
+                <input type="text" class="form-control" id="nome" name="nome" value="{{ maquina.nome if maquina else '' }}" required>
+            </div>
+            <div class="form-group">
+                <label for="descricao">Descrição</label>
+                <textarea class="form-control" id="descricao" name="descricao" required>{{ maquina.descricao if maquina else '' }}</textarea>
+            </div>
+        {% endif %}
+        
+        {% if 'nova_manutencao' in request.endpoint or 'editar_manutencao' in request.endpoint %}
+            <div class="form-group">
+                <label for="descricao">Descrição da Manutenção</label>
+                <textarea class="form-control" id="descricao" name="descricao" required>{{ manutencao.descricao if manutencao else '' }}</textarea>
+            </div>
+            <div class="form-group">
+                <label for="data">Data</label>
+                <input type="date" class="form-control" id="data" name="data" value="{{ manutencao.data.strftime('%Y-%m-%d') if manutencao else '' }}" required>
+            </div>
+        {% endif %}
+        
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a href="{{ url_for('maquinas.lista_maquinas') }}" class="btn btn-secondary">Cancelar</a>
+    </form>
+{% endblock %}

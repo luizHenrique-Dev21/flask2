@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Detalhes da Máquina: {{ maquina.nome }}</h1>
+    <p><strong>Descrição:</strong> {{ maquina.descricao }}</p>
+    <hr>
+    <h2>Histórico de Manutenções</h2>
+    <a href="{{ url_for('manutencoes.nova_manutencao', maquina_id=maquina.id) }}" class="btn btn-success mb-3">Nova Manutenção</a>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Descrição</th>
+                <th>Data</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for manutencao in maquina.manutencoes %}
+            <tr>
+                <td>{{ manutencao.descricao }}</td>
+                <td>{{ manutencao.data.strftime('%d/%m/%Y') }}</td>
+                <td>
+                    <a href="{{ url_for('manutencoes.editar_manutencao', id=manutencao.id) }}" class="btn btn-secondary btn-sm">Editar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
